@@ -4,6 +4,7 @@
         // Code below is copied from default contentblocks image.js and text.js files
         var input = {
             fileBrowser: false,
+            fieldDom: dom.find('.contentblocks-field'),
             source: data.properties.source > 0 ? data.properties.source : ContentBlocksConfig['image.source'],
             directory: data.properties.directory
         };
@@ -37,19 +38,19 @@
 
             // IMAGE
             if (data.url && data.url.length) {
-                dom.find('.url').val(data.url);
-                dom.find('.size').val(data.size);
-                dom.find('.extension').val(data.extension);
-                dom.find('img').attr('src', data.url);
-                dom.addClass('preview');
+                input.fieldDom.find('.url').val(data.url);
+                input.fieldDom.find('.size').val(data.size);
+                input.fieldDom.find('.extension').val(data.extension);
+                input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src', data.url);
+                input.fieldDom.addClass('preview');
             }
 
-            dom.find('.contentblocks-field-delete-image').on('click', function() {
-                dom.removeClass('preview');
-                dom.find('.url').val('');
-                dom.find('.size').val('');
-                dom.find('.extension').val('');
-                dom.find('img').attr('src', '');
+            input.fieldDom.find('.contentblocks-field-delete-image').on('click', function() {
+                input.fieldDom.removeClass('preview');
+                input.fieldDom.find('.url').val('');
+                input.fieldDom.find('.size').val('');
+                input.fieldDom.find('.extension').val('');
+                input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src', '');
 
                 ContentBlocks.fixColumnHeights();
                 ContentBlocks.fireChange();
@@ -85,7 +86,7 @@
                  */
                 add: function(e, data) {
                     ContentBlocks.fireChange();
-                    dom.addClass('uploading');
+                    input.fieldDom.addClass('uploading');
                     data.files[0].ext = data.files[0].name.split('.').pop();
                     if (data.files[0].size < 700000 && window.FileReader) {
                         // Only if the image is smaller than ~ 700kb we want to show a preview.
@@ -93,7 +94,7 @@
                         // with a fancy preview of what they're uploading.
                         var reader = new FileReader();
                         reader.onload = function(e) {
-                            dom.find('img').attr('src', e.target.result);
+                            input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src', e.target.result);
                             ContentBlocks.fixColumnHeights();
                         };
                         reader.readAsDataURL(data.files[0]);
@@ -112,11 +113,11 @@
                     if (data.result.success) {
                         var record = data.result.object;
 
-                        dom.find('.url').val(record.url);
-                        dom.find('.size').val(record.size);
-                        dom.find('.extension').val(record.extension);
-                        dom.find('img').attr('src', record.url);
-                        dom.addClass('preview');
+                        input.fieldDom.find('.url').val(record.url);
+                        input.fieldDom.find('.size').val(record.size);
+                        input.fieldDom.find('.extension').val(record.extension);
+                        input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src', record.url);
+                        input.fieldDom.addClass('preview');
                         input.loadTinyRTE();
                     }
                     else {
@@ -125,9 +126,9 @@
                             message += _('contentblocks.upload_error.file_too_big');
                         }
                         ContentBlocks.alert(message);
-                        dom.find('img').attr('src','');
+                        input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src','');
                     }
-                    dom.removeClass('uploading');
+                    input.fieldDom.removeClass('uploading');
 
                     setTimeout(function() {
                         ContentBlocks.fixColumnHeights(dom.parents('.contentblocks-region-content'));
@@ -141,8 +142,8 @@
                     }
                     ContentBlocks.alert(message);
 
-                    dom.removeClass('uploading');
-                    dom.find('img').attr('src','');
+                    input.fieldDom.removeClass('uploading');
+                    input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src','');
 
                     ContentBlocks.fixColumnHeights(dom.parents('.contentblocks-region-content'));
                 },
@@ -171,7 +172,7 @@
                  */
                 progress: function (e, data) {
                     var progress = parseInt(data.loaded / data.total * 100, 10) + '%';
-                    dom.find('.upload-progress .bar').width(progress);
+                    input.fieldDom.find('.upload-progress .bar').width(progress);
                 }
             });
         };
@@ -201,26 +202,26 @@
             if (url.substr(0, 4) != 'http' && url.substr(0,1) != '/' ) {
                 url = MODx.config.base_url + url;
             }
-            dom.find('.url').val(url);
-            dom.find('.size').val(imageData.size);
-            dom.find('.extension').val(imageData.ext);
-            dom.find('img').attr('src', url).on('load', function() {
+            input.fieldDom.find('.url').val(url);
+            input.fieldDom.find('.size').val(imageData.size);
+            input.fieldDom.find('.extension').val(imageData.ext);
+            input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src', url).on('load', function() {
                 setTimeout(function() {
                     ContentBlocks.fixColumnHeights();
                 }, 50);
             });
-            dom.addClass('preview');
+            input.fieldDom.addClass('preview');
             ContentBlocks.fireChange();
             this.loadTinyRTE();
         };
 
         input.getData = function () {
             return {
-                value: dom.find('.contentblocks-field-heading-input input').val(),
-                level: dom.find('.contentblocks-field-heading-level select').val(),
-                url: dom.find('.url').val(),
-                size: dom.find('.size').val(),
-                extension: dom.find('.extension').val()
+                value: input.fieldDom.find('.contentblocks-field-heading-input input').val(),
+                level: input.fieldDom.find('.contentblocks-field-heading-level select').val(),
+                url: input.fieldDom.find('.url').val(),
+                size: input.fieldDom.find('.size').val(),
+                extension: input.fieldDom.find('.extension').val()
             };
         };
 
