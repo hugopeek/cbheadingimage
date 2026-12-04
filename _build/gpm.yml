@@ -1,0 +1,17 @@
+name: cbHeadingImage
+version: 0.3.0
+lowCaseName: cbheadingimage
+namespace: FractalFarming\cbHeadingImage
+description: 'ContentBlocks field for heading + image icon'
+author: 'Hugo Peek'
+
+build:
+  requires:
+    modx: '>=3.0'
+    contentblocks: '>=1.3.0'
+
+plugins:
+  - name: cbHeadingImageInput
+    file: cbheadingimageinput.plugin.php
+    events:
+      - ContentBlocks_RegisterInputs
